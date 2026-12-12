@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>AMOLED &amp; QLED – 3D Animated Presentation</title>
+<meta name="claude:search" content="Animated slide presentation on AMOLED and QLED display technology with interactive 3D exploded-view models of each layer. Click a layer to see its function. Covers construction, working principle, applications and an AMOLED vs QLED comparison. Similar to a physics or chemistry class display-systems presentation.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<style>
+:root{color-scheme:dark;--bg:#0d0b1a;--tx:#f1eefc;--mu:#a79fc8;--ac:#a78bfa;--ac2:#22d3ee;--cd:#ffffff12;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}html,body{height:100%;margin:0;background:var(--bg);color:var(--tx);font-family:"Segoe UI",system-ui,Roboto,sans-serif;overflow:hidden}
+.bg{position:fixed;inset:0;z-index:0;overflow:hidden}.bg i{position:absolute;width:55vmax;height:55vmax;border-radius:50%;filter:blur(90px);opacity:.28;animation:fl 16s ease-in-out infinite alternate}
+.bg i:nth-child(1){background:#7c3aed;left:-15vmax;top:-15vmax}.bg i:nth-child(2){background:#0891b2;right:-20vmax;bottom:-20vmax;animation-delay:-6s}
+@keyframes fl{to{transform:translate(8vmax,6vmax) scale(1.15)}}
+.s{position:absolute;inset:0;z-index:1;padding:5vh 6vw 9vh;opacity:0;pointer-events:none;transform:translateX(70px) scale(.98);transition:opacity .6s,transform .7s cubic-bezier(.2,.7,.2,1);display:flex;flex-direction:column;justify-content:center;gap:2vh}
+.s.on{opacity:1;pointer-events:auto;transform:none}.s.pa{transform:translateX(-70px) scale(.98)}
+.a{opacity:0}.s.on .a{animation:rise .8s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--i,0)*.13s + .25s)}
+@keyframes rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+h1{font-size:clamp(34px,6.5vw,84px);margin:0;line-height:1.05;background:linear-gradient(90deg,var(--ac),var(--ac2));-webkit-background-clip:text;background-clip:text;color:transparent}
+h2{font-size:clamp(24px,3.6vw,46px);margin:0}h2 b{color:var(--ac)}p,li{font-size:clamp(14px,1.9vw,24px);line-height:1.5;color:var(--tx)}.mu{color:var(--mu)}
+ul{margin:0;padding-left:1.1em}li{margin:.5em 0}li::marker{color:var(--ac2)}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:3vw}.card{background:var(--cd);border:1px solid #ffffff1f;border-radius:18px;padding:2vh 2vw}.card h3{margin:0 0 .4em;color:var(--ac2);font-size:clamp(16px,2.2vw,28px)}
+.st{display:flex;gap:14px;align-items:center;margin:1.2vh 0}.st span{flex:none;width:2.2em;height:2.2em;border-radius:50%;background:linear-gradient(135deg,var(--ac),var(--ac2));display:grid;place-items:center;font-weight:700;color:#0d0b1a}.st p{margin:0}
+.m{display:grid;grid-template-columns:1fr 320px;gap:2vw;flex:1;min-height:0}.cv{position:relative;border-radius:18px;background:radial-gradient(circle at 50% 30%,#2b2154,#0a0818 75%);border:1px solid #ffffff1f;min-height:260px;cursor:grab;overflow:hidden}.cv canvas{display:block;width:100%;height:100%}
+.cv small{position:absolute;left:12px;bottom:8px;color:var(--mu);font-size:12px;pointer-events:none}
+.pn{display:flex;flex-direction:column;gap:8px;min-height:0;overflow:auto}.ls{display:flex;flex-direction:column;gap:5px}
+.ls button{all:unset;cursor:pointer;padding:7px 11px;border-radius:10px;background:var(--cd);font-size:14px;display:flex;gap:8px;align-items:center;border:1px solid transparent}.ls button i{width:12px;height:12px;border-radius:3px;flex:none}.ls button.on{border-color:var(--ac2);background:#22d3ee22}
+.info{background:var(--cd);border-radius:12px;padding:10px 12px;font-size:14px;line-height:1.45;min-height:5.5em}.info b{color:var(--ac2)}
+label{font-size:13px;color:var(--mu)}input[type=range]{width:100%;accent-color:var(--ac)}
+table{width:100%;border-collapse:collapse;font-size:clamp(13px,1.7vw,22px)}th,td{padding:1.1vh 1vw;text-align:left;border-bottom:1px solid #ffffff1f}th{color:var(--ac2)}td:first-child{color:var(--mu)}
+tr.a td,tr.a th{animation:none}
+.nv{position:fixed;z-index:5;left:0;right:0;bottom:0;padding:1.2vh 4vw calc(1.2vh + env(safe-area-inset-bottom,0px));display:flex;align-items:center;gap:12px}
+.nv button{all:unset;cursor:pointer;width:42px;height:42px;border-radius:50%;background:var(--cd);display:grid;place-items:center;font-size:18px;border:1px solid #ffffff22}.nv button:hover{background:#a78bfa44}
+.pg{flex:1;height:4px;background:#ffffff1a;border-radius:4px;overflow:hidden}.pg i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--ac),var(--ac2));transition:width .6s}
+.ct{color:var(--mu);font-size:14px;min-width:3.5em;text-align:right}
+@media(max-width:760px){.cols,.m{grid-template-columns:1fr}.s{padding:4vh 5vw 11vh;overflow:auto;justify-content:flex-start}.cv{height:46vh}}
+@media(prefers-reduced-motion:reduce){.s,.a,.bg i{animation:none!important;transition:none!important}.a{opacity:1}}
+.lb{position:absolute;left:0;top:0;font-size:12px;padding:3px 9px;border-radius:999px;background:#0d0b1acc;border:1px solid #ffffff33;white-space:nowrap;cursor:pointer;transition:opacity .4s,background .2s;will-change:transform;z-index:2}.lb.on{background:#0891b2;border-color:#22d3ee}@media(max-width:760px){.lb{display:none}}</style></head><body>
+<div class="bg"><i></i><i></i></div>
+
+<section class="s"><p class="a mu" style="--i:0">Applied Chemistry for Smart Systems · Module 1 · Lecture 7</p><h1 class="a" style="--i:1">AMOLED &amp; QLED</h1><h2 class="a" style="--i:2">Active-Matrix OLEDs and Quantum-dot LEDs</h2><p class="a mu" style="--i:3">Interactive 3D layer models · Presented by Puneeth S · 1st Year CSE-B, BGSCET<br>Press → or tap the arrows to move on</p></section>
+
+<section class="s"><h2 class="a">AMOLED – <b>construction</b></h2><div class="cols"><div><p class="a" style="--i:1">An OLED display that uses an <b>active matrix of thin-film transistors (TFTs)</b> to control every pixel individually.</p><ul><li class="a" style="--i:2">Substrate – glass or flexible plastic</li><li class="a" style="--i:3">TFT layer – one switch per pixel</li><li class="a" style="--i:4">Anode (ITO) and metal cathode</li><li class="a" style="--i:5">Encapsulation – blocks moisture and oxygen</li></ul></div><div class="card a" style="--i:3"><h3>Organic layers</h3><ul><li>HIL – hole injection</li><li>HTL – hole transport</li><li>EML – light emission</li><li>ETL – electron transport</li><li>EIL – electron injection</li></ul></div></div></section>
+
+<section class="s"><h2 class="a">AMOLED – <b>3D layer model</b></h2><div class="m a" style="--i:1" data-m="am"><div class="cv"><small>Drag to rotate · click a layer</small></div><div class="pn"><div class="ls"></div><div class="info"></div><label>Explode view<input type="range" min="0" max="100" value="60"></label></div></div></section>
+
+<section class="s"><h2 class="a">AMOLED – <b>working &amp; applications</b></h2><div class="cols"><div><div class="st a" style="--i:1"><span>1</span><p>Voltage applied – the pixel’s <b>TFT switch turns ON</b>.</p></div><div class="st a" style="--i:2"><span>2</span><p>Current flows; holes enter from the anode, electrons from the cathode.</p></div><div class="st a" style="--i:3"><span>3</span><p>They meet in the <b>emissive layer</b> and recombine.</p></div><div class="st a" style="--i:4"><span>4</span><p>Recombination releases <b>photons</b> – each pixel glows independently.</p></div></div><div class="card a" style="--i:3"><h3>Applications</h3><ul><li>Smartphone and tablet screens</li><li>Smartwatches and fitness bands</li><li>Ultra-thin high-contrast TVs</li><li>VR / AR headsets</li><li>Automotive displays</li></ul></div></div></section>
+
+<section class="s"><h2 class="a">QLED – <b>construction</b></h2><div class="cols"><div><p class="a" style="--i:1">Uses <b>quantum dots (QDs)</b> – semiconductor nanocrystals whose colour depends on their <b>size</b> (quantum confinement).</p><ul><li class="a" style="--i:2">Substrate – glass or flexible polymer</li><li class="a" style="--i:3">Active-matrix backplane – a-Si or IGZO TFTs</li><li class="a" style="--i:4">Blue LED layer – excitation light</li></ul></div><div class="card a" style="--i:3"><h3>Colour-making layers</h3><ul><li>Quantum-dot film – red and green QDs in a polymer matrix</li><li>Optical layers – colour filters</li><li>Barrier layers and encapsulation for stability</li></ul></div></div></section>
+
+<section class="s"><h2 class="a">QLED – <b>3D layer model</b></h2><div class="m a" style="--i:1" data-m="ql"><div class="cv"><small>Drag to rotate · click a layer</small></div><div class="pn"><div class="ls"></div><div class="info"></div><label>Explode view<input type="range" min="0" max="100" value="60"></label></div></div></section>
+
+<section class="s"><h2 class="a">QLED – <b>working &amp; applications</b></h2><div class="cols"><div><div class="st a" style="--i:1"><span>1</span><p>Blue LED light excites the quantum-dot layer.</p></div><div class="st a" style="--i:2"><span>2</span><p>Red QDs emit <b>red</b>; green QDs emit <b>green</b>; blue passes straight through.</p></div><div class="st a" style="--i:3"><span>3</span><p>Together: pure RGB with tunable emission.</p></div><p class="a mu" style="--i:4">Advanced QLEDs: injected electrons and holes recombine inside the QDs – no backlight needed.</p></div><div class="card a" style="--i:3"><h3>Applications</h3><ul><li>QLED TVs, monitors, phones</li><li>QD lasers, photodetectors, sensors</li><li>Biomedical fluorescent imaging</li><li>Colour-tunable lighting</li><li>Quantum-dot solar cells</li></ul></div></div></section>
+
+<section class="s"><h2 class="a">AMOLED <b>vs</b> QLED</h2><table class="a" style="--i:1"><tr><th></th><th>AMOLED</th><th>QLED</th></tr><tr><td>Light comes from</td><td>Organic emissive layer in every pixel</td><td>Blue LED exciting QDs (or QDs directly)</td></tr><tr><td>Pixel control</td><td>TFT per pixel</td><td>TFT backplane (a-Si / IGZO)</td></tr><tr><td>Key material</td><td>Conjugated organic molecules</td><td>Semiconductor nanocrystals</td></tr><tr><td>Strengths</td><td>High contrast, fast response, flexible</td><td>Wide colour gamut, brightness, efficiency</td></tr><tr><td>Needs protection</td><td>Moisture and oxygen (encapsulation)</td><td>Barrier layers and encapsulation</td></tr><tr><td>Typical use</td><td>Phones, wearables, VR/AR</td><td>TVs, monitors, imaging, lighting</td></tr></table><p class="a mu" style="--i:3">Thank you – questions?</p></section>
+
+<div class="nv"><button id="pv" aria-label="Previous">←</button><div class="pg"><i></i></div><span class="ct"></span><button id="nx" aria-label="Next">→</button><button id="fs" aria-label="Fullscreen">⛶</button></div>
+
+<script>
+const AM=[
+{n:"Substrate",t:"glass",c:0xc3d4e6,d:"Glass or flexible plastic that gives mechanical support."},
+{n:"TFT layer",t:"satin",c:0x1c8a80,x:"tft",d:"A thin-film transistor at each pixel acts as a switch and gives precise current control."},
+{n:"Anode (ITO)",t:"glass",c:0xfbbf24,d:"Transparent electrode that injects holes."},
+{n:"HIL",t:"satin",c:0xf59e0b,d:"Hole Injection Layer – helps holes enter from the anode."},
+{n:"HTL",t:"satin",c:0xfb923c,d:"Hole Transport Layer – carries holes to the emissive layer."},
+{n:"EML",t:"satin",c:0x1b1630,x:"pix",glow:1,pt:1,d:"Emissive Layer – electrons and holes recombine here and release photons (red, green, blue sub-pixels)."},
+{n:"ETL",t:"satin",c:0x60a5fa,d:"Electron Transport Layer – carries electrons from the cathode to the EML."},
+{n:"EIL",t:"satin",c:0x818cf8,d:"Electron Injection Layer – helps electrons enter from the cathode."},
+{n:"Cathode (metal)",t:"metal",c:0xd7dee8,d:"Metal electrode that injects electrons."},
+{n:"Encapsulation",t:"glass",c:0x93c5fd,d:"Protects the organic layers from moisture and oxygen."}];
+const QL=[
+{n:"Substrate",t:"glass",c:0xc3d4e6,d:"Glass or flexible polymer base."},
+{n:"TFT backplane",t:"satin",c:0x1c8a80,x:"tft",d:"Active matrix of a-Si or IGZO transistors for pixel addressing."},
+{n:"Blue LED layer",t:"satin",c:0x0b1240,x:"led",glow:1,d:"Provides the blue excitation light for the quantum dots."},
+{n:"Quantum-dot layer",t:"glass",c:0xd0c8ff,x:"qd",glow:1,pt:1,d:"Red and green QDs in a polymer matrix absorb blue light and re-emit red / green. Blue passes through."},
+{n:"Colour filters",t:"glass",sub:[0xff6b6b,0x4ade80,0x6b8cff],d:"Optical layer that cleans up each colour for high-purity RGB."},
+{n:"Barrier + encapsulation",t:"glass",c:0x93c5fd,d:"Barrier layers and encapsulation keep the dots stable."}];
+const hx=c=>"#"+c.toString(16).padStart(6,"0");
+const RB=(w,h,d,r)=>{const s=new THREE.Shape(),x=-w/2,y=-h/2;s.moveTo(x+r,y);s.lineTo(x+w-r,y);s.quadraticCurveTo(x+w,y,x+w,y+r);s.lineTo(x+w,y+h-r);s.quadraticCurveTo(x+w,y+h,x+w-r,y+h);s.lineTo(x+r,y+h);s.quadraticCurveTo(x,y+h,x,y+h-r);s.lineTo(x,y+r);s.quadraticCurveTo(x,y,x+r,y);
+ const g=new THREE.ExtrudeGeometry(s,{depth:d,bevelEnabled:true,bevelThickness:.015,bevelSize:.015,bevelSegments:3,curveSegments:6});g.rotateX(-Math.PI/2);g.translate(0,-d/2,0);return g};
+function Model(root,data){
+ const el=root.querySelector(".cv"),ls=root.querySelector(".ls"),info=root.querySelector(".info"),rg=root.querySelector("input");
+ const R=new THREE.WebGLRenderer({antialias:true,alpha:true});R.setPixelRatio(Math.min(devicePixelRatio,2));R.outputEncoding=THREE.sRGBEncoding;R.toneMapping=THREE.ACESFilmicToneMapping;R.toneMappingExposure=1.15;R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;el.prepend(R.domElement);
+ const S=new THREE.Scene(),cam=new THREE.PerspectiveCamera(34,1,.1,100);cam.position.set(0,1.5,13.5);
+ const pm=new THREE.PMREMGenerator(R),es=new THREE.Scene();es.background=new THREE.Color(0x15122a);
+ const pl=(w,h,x,y,z,c,k)=>{const m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({color:new THREE.Color(c).multiplyScalar(k),side:2}));m.position.set(x,y,z);m.lookAt(0,0,0);es.add(m)};
+ pl(8,5,0,6,3,0xffffff,6);pl(4,6,-7,1,2,0xd6d0ff,4);pl(4,6,7,1,-2,0x22d3ee,3);pl(10,2,0,-5,0,0x6b6a90,2);S.environment=pm.fromScene(es,.04).texture;
+ S.add(new THREE.HemisphereLight(0xe0dcff,0x3a2f6a,.8));const bl=new THREE.DirectionalLight(0x9f94ff,.9);bl.position.set(-4,-6,6);S.add(bl);
+ const dl=new THREE.DirectionalLight(0xffffff,1.4);dl.position.set(5,10,6);dl.castShadow=true;dl.shadow.mapSize.set(1024,1024);Object.assign(dl.shadow.camera,{left:-9,right:9,top:9,bottom:-9,near:1,far:30});dl.shadow.bias=-.0005;S.add(dl);
+ const fl=new THREE.Mesh(new THREE.PlaneGeometry(30,30),new THREE.ShadowMaterial({opacity:.4}));fl.rotation.x=-Math.PI/2;fl.receiveShadow=true;S.add(fl);
+ const G=new THREE.Group();S.add(G);G.rotation.set(.5,-.6,0);
+ const T=.22,W=4.8,D=3.2,meshes=[],dm=new THREE.Object3D(),col=c=>new THREE.Color(c).convertSRGBToLinear();
+ const MT={glass:c=>new THREE.MeshPhysicalMaterial({color:col(c),roughness:.06,metalness:0,clearcoat:1,clearcoatRoughness:.04,envMapIntensity:1.3,opacity:.75}),
+  satin:c=>new THREE.MeshPhysicalMaterial({color:col(c),roughness:.4,metalness:.05,clearcoat:.5,clearcoatRoughness:.3,opacity:.96}),
+  metal:c=>new THREE.MeshStandardMaterial({color:col(c),roughness:.22,metalness:1,envMapIntensity:1.6}),
+  glow:c=>new THREE.MeshStandardMaterial({color:col(c),emissive:col(c),emissiveIntensity:1.3,roughness:.5})};
+ const grid=(nx,nz,mx,mz,y)=>{const a=[];for(let u=0;u<nx;u++)for(let v=0;v<nz;v++)a.push([(u/(nx-1)-.5)*mx,y,(v/(nz-1)-.5)*mz]);return a};
+ const f=n=>{const s=Math.sin(n)*43758.5453;return s-Math.floor(s)};
+ const it=data.map((l,i)=>{
+  const g=new THREE.Group(),mats=[];G.add(g);
+  const reg=(m,gl)=>{m.transparent=true;const u=m.userData={o:m.opacity,g:gl?m.emissiveIntensity:0};if(!gl&&m.emissive)m.emissive.copy(m.color);m.emissiveIntensity=u.g;mats.push(m);return m};
+  const add=(geo,m,gl)=>{const x=new THREE.Mesh(geo,reg(m,gl));x.castShadow=true;x.userData.i=i;g.add(x);meshes.push(x);return x};
+  const inst=(geo,m,pos,gl)=>{const x=new THREE.InstancedMesh(geo,reg(m,gl),pos.length);pos.forEach((p,k)=>{dm.position.set(p[0],p[1],p[2]);dm.updateMatrix();x.setMatrixAt(k,dm.matrix)});x.userData.i=i;x.castShadow=true;g.add(x);meshes.push(x)};
+  const ms=MT[l.t];
+  if(l.sub)l.sub.forEach((c,k)=>{const n=l.sub.length;add(RB(W/n-.06,D,T,.08),ms(c)).position.x=-W/2+W/n*(k+.5)});else add(RB(W,D,T,.14),ms(l.c));
+  const ty=T/2;
+  if(l.x==="tft"){inst(new THREE.BoxGeometry(.17,.06,.17),MT.metal(0x2dd4bf),grid(14,9,W*.88,D*.84,ty+.03));
+   const p=[];for(let r=0;r<9;r++){const z=(r/8-.5)*D*.84;p.push(-W*.44,ty+.006,z,W*.44,ty+.006,z)}for(let c=0;c<14;c++){const x=(c/13-.5)*W*.88;p.push(x,ty+.006,-D*.42,x,ty+.006,D*.42)}
+   const lg=new THREE.BufferGeometry();lg.setAttribute("position",new THREE.Float32BufferAttribute(p,3));const lm=new THREE.LineBasicMaterial({color:col(0x5eead4),opacity:.8});reg(lm);g.add(new THREE.LineSegments(lg,lm))}
+  if(l.x==="pix")[0xff4d4d,0x3ddc84,0x4d7cff].forEach((c,k)=>{const a=[];for(let u=0;u<8;u++)for(let r=0;r<6;r++)a.push([-W/2+.3+u*.56+k*.18,ty+.035,-D/2+.35+r*.5]);inst(new THREE.BoxGeometry(.15,.07,.4),MT.glow(c),a,1)});
+  if(l.x==="led")inst(new THREE.BoxGeometry(.22,.09,.22),MT.glow(0x3b6cff),grid(9,6,W*.85,D*.8,ty+.045),1);
+  if(l.x==="qd"){const a=[[],[]];for(let k=0;k<90;k++)a[k%2].push([(f(k*1.7)-.5)*W*.9,(f(k*5.3)-.5)*T*.5,(f(k*3.1+7)-.5)*D*.85]);const sg=new THREE.SphereGeometry(.065,12,10);inst(sg,MT.glow(0xff3b3b),a[0],1);inst(sg,MT.glow(0x3ddc84),a[1],1)}
+  const bt=document.createElement("button");bt.innerHTML='<i style="background:'+hx(l.sub?l.sub[0]:l.c)+'"></i>'+(data.length-i)+". "+l.n;bt.onclick=()=>pick(sel===i?-1:i);ls.prepend(bt);
+  
+  return{g,mats,l,bt,y:0}});
+ const ei=Math.max(0,data.findIndex(l=>l.pt)),NP=80,pp=new Float32Array(NP*3),pc=new Float32Array(NP*3),pr=[],sp=[],pal=[[1,.3,.3],[.25,.9,.5],[.3,.5,1]];
+ for(let k=0;k<NP;k++){pp[k*3]=(Math.random()-.5)*W*.85;pp[k*3+2]=(Math.random()-.5)*D*.8;pr.push(Math.random());sp.push(.003+Math.random()*.006)}
+ const pg=new THREE.BufferGeometry();pg.setAttribute("position",new THREE.BufferAttribute(pp,3));pg.setAttribute("color",new THREE.BufferAttribute(pc,3));
+ const P=new THREE.Points(pg,new THREE.PointsMaterial({size:.12,vertexColors:true,transparent:true,blending:THREE.AdditiveBlending,depthWrite:false}));P.frustumCulled=false;G.add(P);
+ let ex=.6,sel=-1,dr=null;
+ function pick(i){sel=i;it.forEach((o,k)=>o.bt.classList.toggle("on",k===i));info.innerHTML=i<0?"Click a layer (or its name) to see what it does. Layers are numbered from the top of the stack.":"<b>"+it[i].l.n+"</b><br>"+it[i].l.d}
+ pick(-1);rg.oninput=()=>ex=rg.value/100;
+ const cv=R.domElement,rc=new THREE.Raycaster();
+ cv.onpointerdown=e=>{dr={x:e.clientX,y:e.clientY,m:0};cv.setPointerCapture(e.pointerId)};
+ cv.onpointermove=e=>{if(!dr)return;const dx=e.clientX-dr.x,dy=e.clientY-dr.y;dr.x=e.clientX;dr.y=e.clientY;dr.m+=Math.abs(dx)+Math.abs(dy);G.rotation.y+=dx*.01;G.rotation.x=Math.max(-.2,Math.min(1.4,G.rotation.x+dy*.01))};
+ cv.onpointerup=e=>{if(dr&&dr.m<5){const r=cv.getBoundingClientRect();rc.setFromCamera(new THREE.Vector2((e.clientX-r.left)/r.width*2-1,-((e.clientY-r.top)/r.height)*2+1),cam);const h=rc.intersectObjects(meshes)[0];pick(h?h.object.userData.i:-1)}dr=null};
+ let W0=0,H0=0;const v3=new THREE.Vector3();
+ (function loop(t){requestAnimationFrame(loop);if(!root.closest(".s").classList.contains("on"))return;
+  const w=el.clientWidth,h=el.clientHeight;if(w!==W0||h!==H0){W0=w;H0=h;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()}
+  if(!dr&&sel<0)G.rotation.y+=.004;const n=it.length,sp2=T+.05+ex*.9;
+  it.forEach((o,i)=>{const ty=(i-(n-1)/2)*sp2;o.y+=(ty-o.y)*.1;o.g.position.y=o.y;
+   o.mats.forEach(m=>{const u=m.userData;m.opacity=sel<0||sel===i?u.o:u.o*.18;m.emissiveIntensity=sel===i?Math.max(u.g*1.5,.35):(u.g?(sel<0?u.g*(.85+.3*Math.sin(t/300)):u.g*.25):0)});
+   
+   });
+  fl.position.y=it[0].y-.6;const th=Math.tan(cam.fov*Math.PI/360),HH=((n-1)/2*sp2+.9)*1.05,dz=Math.max(HH/th,3.9/(th*cam.aspect))+2;cam.position.z+=(dz-cam.position.z)*.08;cam.position.y=1.2;cam.lookAt(0,0,0);
+  P.visible=sel<0||sel===ei;const ey=it[ei].y+T/2;
+  for(let k=0;k<NP;k++){pr[k]+=sp[k];if(pr[k]>1)pr[k]=0;const q=pr[k],fd=Math.sin(q*Math.PI),c=pal[k%3];pp[k*3+1]=ey+q*2.4;pc[k*3]=c[0]*fd;pc[k*3+1]=c[1]*fd;pc[k*3+2]=c[2]*fd}
+  pg.attributes.position.needsUpdate=true;pg.attributes.color.needsUpdate=true;
+  R.render(S,cam)})(0)}
+document.querySelectorAll("[data-m]").forEach(r=>{let m;const q=()=>m||(m=new Model(r,r.dataset.m=="am"?AM:QL));window.addEventListener("load",q)});
+const sl=[...document.querySelectorAll(".s")],pg=document.querySelector(".pg i"),ct=document.querySelector(".ct");let cur=-1;
+function show(n){n=Math.max(0,Math.min(sl.length-1,n));if(n===cur)return;cur=n;sl.forEach((s,i)=>{s.classList.toggle("on",i===n);s.classList.toggle("pa",i<n)});pg.style.width=(n+1)/sl.length*100+"%";ct.textContent=(n+1)+" / "+sl.length}
+const rd=()=>{const m=/^#s(\d+)$/.exec(location.hash);return m?+m[1]-1:0},go=n=>{location.hash="s"+(Math.max(0,Math.min(sl.length-1,n))+1)};
+addEventListener("hashchange",()=>show(rd()));show(rd());
+document.getElementById("nx").onclick=()=>go(cur+1);document.getElementById("pv").onclick=()=>go(cur-1);
+document.getElementById("fs").onclick=()=>{try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()}catch(e){}};
+addEventListener("keydown",e=>{if(e.target.tagName==="INPUT")return;if(["ArrowRight","PageDown"," "].includes(e.key)){e.preventDefault();go(cur+1)}else if(["ArrowLeft","PageUp"].includes(e.key))go(cur-1);else if(e.key==="f")document.getElementById("fs").click()});
+</script></body></html>
