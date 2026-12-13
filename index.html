@@ -32,10 +32,14 @@ tr.a td,tr.a th{animation:none}
 .ct{color:var(--mu);font-size:14px;min-width:3.5em;text-align:right}
 @media(max-width:760px){.cols,.m{grid-template-columns:1fr}.s{padding:4vh 5vw 11vh;overflow:auto;justify-content:flex-start}.cv{height:46vh}}
 @media(prefers-reduced-motion:reduce){.s,.a,.bg i{animation:none!important;transition:none!important}.a{opacity:1}}
-.lb{position:absolute;left:0;top:0;font-size:12px;padding:3px 9px;border-radius:999px;background:#0d0b1acc;border:1px solid #ffffff33;white-space:nowrap;cursor:pointer;transition:opacity .4s,background .2s;will-change:transform;z-index:2}.lb.on{background:#0891b2;border-color:#22d3ee}@media(max-width:760px){.lb{display:none}}</style></head><body>
+.lb{position:absolute;left:0;top:0;font-size:12px;padding:3px 9px;border-radius:999px;background:#0d0b1acc;border:1px solid #ffffff33;white-space:nowrap;cursor:pointer;transition:opacity .4s,background .2s;will-change:transform;z-index:2}.lb.on{background:#0891b2;border-color:#22d3ee}@media(max-width:760px){.lb{display:none}}.sub{margin:0;color:var(--mu);font-size:clamp(13px,1.5vw,18px)}.tg{all:unset;cursor:pointer;padding:7px 11px;border-radius:10px;font-size:14px;display:none;justify-content:center;background:#a78bfa33;border:1px solid var(--ac)}.tg:hover{background:#a78bfa55}.info div{margin-top:5px}.info span{color:var(--ac);font-weight:600;margin-right:6px}</style></head><body>
 <div class="bg"><i></i><i></i></div>
 
 <section class="s"><p class="a mu" style="--i:0">Applied Chemistry for Smart Systems · Module 1 · Lecture 7</p><h1 class="a" style="--i:1">AMOLED &amp; QLED</h1><h2 class="a" style="--i:2">Active-Matrix OLEDs and Quantum-dot LEDs</h2><p class="a mu" style="--i:3">Interactive 3D layer models · Presented by Puneeth S · 1st Year CSE-B, BGSCET<br>Press → or tap the arrows to move on</p></section>
+
+<section class="s"><h2 class="a">Types of <b>displays</b></h2><p class="sub a" style="--i:1">Pick a type to see its 3D model. For LCD, LED-LCD and Mini-LED you can also reveal the backlight layer.</p><div class="m a" style="--i:2" data-p="types"><div class="cv"><small>Drag to rotate · double-click to auto-rotate</small></div><div class="pn"><div class="ls"></div><button class="tg"></button><div class="info"></div></div></div></section>
+
+<section class="s"><h2 class="a">Display <b>resolutions</b></h2><p class="sub a" style="--i:1">The magnifier shows the same tiny patch of screen on each model: more pixels fit into it as the resolution rises.</p><div class="m a" style="--i:2" data-p="res"><div class="cv"><small>Drag to rotate · double-click to auto-rotate</small></div><div class="pn"><div class="ls"></div><div class="info"></div></div></div></section>
 
 <section class="s"><h2 class="a">AMOLED – <b>construction</b></h2><div class="cols"><div><p class="a" style="--i:1">An OLED display that uses an <b>active matrix of thin-film transistors (TFTs)</b> to control every pixel individually.</p><ul><li class="a" style="--i:2">Substrate – glass or flexible plastic</li><li class="a" style="--i:3">TFT layer – one switch per pixel</li><li class="a" style="--i:4">Anode (ITO) and metal cathode</li><li class="a" style="--i:5">Encapsulation – blocks moisture and oxygen</li></ul></div><div class="card a" style="--i:3"><h3>Organic layers</h3><ul><li>HIL – hole injection</li><li>HTL – hole transport</li><li>EML – light emission</li><li>ETL – electron transport</li><li>EIL – electron injection</li></ul></div></div></section>
 
@@ -195,6 +199,98 @@ function AppModel(root,kind){
   bio.forEach(m=>m.emissiveIntensity=1.2+.6*Math.sin(t/400));R.render(S,cam)})(0)}
 document.querySelectorAll("[data-m]").forEach(r=>{let m;const q=()=>m||(m=new Model(r,r.dataset.m=="am"?AM:QL));window.addEventListener("load",q)});
 document.querySelectorAll("[data-a]").forEach(r=>{let m;const q=()=>m||(m=new AppModel(r,r.dataset.a));window.addEventListener("load",q)});
+const f=n=>{const s=Math.sin(n)*43758.5453;return s-Math.floor(s)};
+const RV=(w,h,d,r)=>{const g=new THREE.ExtrudeGeometry(SH(w,h,r),{depth:d,bevelEnabled:true,bevelThickness:.012,bevelSize:.012,bevelSegments:3,curveSegments:8});g.translate(0,0,-d/2);return g};
+const col=c=>new THREE.Color(c).convertSRGBToLinear(),M=(g,m)=>new THREE.Mesh(g,m),at=(o,x,y,z)=>{o.position.set(x,y,z);return o};
+const ST=(c,m,r,e)=>new THREE.MeshStandardMaterial({color:col(c),metalness:m,roughness:r,envMapIntensity:e||1.1});
+const plastic=ST(0x15161b,.2,.45),dark=ST(0x0b0b0e,.5,.4),metal=ST(0xb8c0cc,1,.28),rub=ST(0x1f1f27,0,.8);
+/* ---------- screen pictures ---------- */
+const SS={lcd:{sky:["#3a4064","#a8607f","#d9a060"],sun:"#ffe2a8",far:"#3a3358",lift:"#30343c",halo:.35},led:{sky:["#262c66","#c24d82","#ffa648"],sun:"#fff0c8",far:"#2a1d4a",lift:"#1d2027",halo:.22},
+ oled:{sky:["#10154a","#d63a82","#ff8a1c"],sun:"#fff0c0",far:"#1a0f3a",lift:"#000000",halo:0},qd:{sky:["#070b5a","#ff2b8c","#ffa000"],sun:"#fff6d0",far:"#150a40",lift:"#000000",halo:0},
+ mini:{sky:["#12187a","#ff3d92","#ffb020"],sun:"#ffffff",far:"#160c42",lift:"#0b0c10",halo:.12},micro:{sky:["#0a1078","#ff2a90","#ffc02e"],sun:"#ffffff",far:"#12083a",lift:"#000000",halo:0,seams:1}};
+function drawScene(c,w,h,st){
+ const g=c.createLinearGradient(0,0,0,h*.78);st.sky.forEach((k,i)=>g.addColorStop(i/2,k));c.fillStyle=g;c.fillRect(0,0,w,h);
+ c.fillStyle="#fff";for(let k=0;k<40;k++){c.globalAlpha=.3+.6*f(k*3.3);c.fillRect(f(k*1.9)*w,f(k*7.7)*h*.35,Math.max(1,w/700),Math.max(1,w/700))}c.globalAlpha=1;
+ const sx=w*.7,sy=h*.55,sr=h*.085,rg=c.createRadialGradient(sx,sy,0,sx,sy,sr*3.5);rg.addColorStop(0,st.sun);rg.addColorStop(.28,st.sun);rg.addColorStop(.3,st.sun+"88");rg.addColorStop(1,st.sun+"00");c.fillStyle=rg;c.fillRect(0,0,w,h);
+ const poly=(p,fl)=>{c.beginPath();p.forEach((q,i)=>i?c.lineTo(q[0]*w,q[1]*h):c.moveTo(q[0]*w,q[1]*h));c.closePath();c.fillStyle=fl;c.fill()};
+ poly([[0,.8],[.12,.68],[.28,.76],[.45,.7],[.75,.58],[.9,.66],[1,.62],[1,1],[0,1]],st.far);poly([[0,.9],[.3,.83],[.6,.9],[1,.85],[1,1],[0,1]],st.lift);
+ c.fillStyle=st.lift;c.fillRect(0,0,w,h*.1);c.fillRect(0,h*.9,w,h*.1);
+ for(let k=0;k<7;k++){const x=w*(.1+k*.13),y=h*(k%2?.05:.95);if(st.halo){const q=c.createRadialGradient(x,y,0,x,y,h*.07);q.addColorStop(0,"rgba(255,255,255,"+st.halo+")");q.addColorStop(1,"rgba(255,255,255,0)");c.fillStyle=q;c.fillRect(x-h*.07,y-h*.07,h*.14,h*.14)}c.fillStyle="#fff";c.beginPath();c.arc(x,y,h*.006,0,6.283);c.fill()}
+ if(st.seams){c.strokeStyle="rgba(0,0,0,.75)";c.lineWidth=Math.max(2,w/450);c.beginPath();[1,2].forEach(k=>{c.moveTo(w*k/3,0);c.lineTo(w*k/3,h)});c.moveTo(0,h/2);c.lineTo(w,h/2);c.stroke()}}
+function drawPaper(c,w,h){c.fillStyle="#d9d7ce";c.fillRect(0,0,w,h);c.fillStyle="#2b2b2b";c.font="bold "+h*.05+"px Georgia,serif";c.fillText("Chapter 7",w*.08,h*.09);
+ c.fillStyle="#a2a29d";c.fillRect(w*.08,h*.13,w*.84,h*.25);c.fillStyle="#e8e7e0";c.beginPath();c.arc(w*.7,h*.22,h*.04,0,6.283);c.fill();c.fillStyle="#4a4a48";c.beginPath();c.moveTo(w*.08,h*.38);c.lineTo(w*.3,h*.24);c.lineTo(w*.5,h*.32);c.lineTo(w*.7,h*.2);c.lineTo(w*.92,h*.38);c.fill();
+ for(let i=0;i<16;i++){c.fillStyle="#3a3a38";c.fillRect(w*.08,h*.43+i*h*.034,w*(i%5==4?.5:.84)*(.92+.08*f(i)),h*.011)}}
+const BL={
+ tube:(c,w,h)=>{c.fillStyle="#dfe6ff";c.fillRect(0,0,w,h);c.shadowColor="#fff";c.shadowBlur=24;c.fillStyle="#fff";for(let k=0;k<7;k++)c.fillRect(w*.04,h*(k+.5)/7-h*.012,w*.92,h*.024);c.shadowBlur=0;c.fillStyle="#334";c.font="bold "+h*.045+"px sans-serif";c.fillText("Backlight: fluorescent tubes behind the panel",w*.04,h*.06)},
+ edge:(c,w,h)=>{c.fillStyle="#171a26";c.fillRect(0,0,w,h);[0,1].forEach(k=>{const y=k?h:0,q=c.createLinearGradient(0,y,0,k?h*.62:h*.38);q.addColorStop(0,"rgba(255,244,214,.95)");q.addColorStop(1,"rgba(255,244,214,0)");c.fillStyle=q;c.fillRect(0,0,w,h)});c.fillStyle="#fff";c.font="bold "+h*.045+"px sans-serif";c.fillText("Backlight: white LEDs on the edge + light guide",w*.04,h*.5)},
+ mini:(c,w,h)=>{c.fillStyle="#05060a";c.fillRect(0,0,w,h);const X=24,Y=14;for(let a=0;a<X;a++)for(let b=0;b<Y;b++){const cx=(a+.5)/X,cy=(b+.5)/Y,l=Math.max(Math.exp(-(Math.pow(cx-.7,2)*2.2+Math.pow(cy-.55,2)*5)*8),cy>.1&&cy<.9?.16:.02);c.fillStyle="rgba(255,255,255,"+l+")";c.fillRect(a*w/X+2,b*h/Y+2,w/X-4,h/Y-4)}c.fillStyle="#fff";c.font="bold "+h*.045+"px sans-serif";c.fillText("Backlight: Mini-LED zones (local dimming)",w*.04,h*.06)}};
+/* ---------- stage ---------- */
+function Stage(el){
+ const R=new THREE.WebGLRenderer({antialias:true,alpha:true});R.setPixelRatio(Math.min(devicePixelRatio,2));R.outputEncoding=THREE.sRGBEncoding;R.toneMapping=THREE.ACESFilmicToneMapping;R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;el.prepend(R.domElement);
+ const S=new THREE.Scene(),cam=new THREE.PerspectiveCamera(32,1,.1,100),pm=new THREE.PMREMGenerator(R),es=new THREE.Scene();es.background=new THREE.Color(0x15122a);
+ const pl=(w,h,x,y,z,c,k)=>{const m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({color:new THREE.Color(c).multiplyScalar(k),side:2}));m.position.set(x,y,z);m.lookAt(0,0,0);es.add(m)};
+ pl(8,5,0,6,3,0xffffff,6);pl(4,6,-7,1,2,0xd6d0ff,4);pl(4,6,7,1,-2,0x22d3ee,3);pl(10,2,0,-5,0,0x6b6a90,2);pl(6,3,0,2,8,0xffffff,3);S.environment=pm.fromScene(es,.04).texture;
+ S.add(new THREE.HemisphereLight(0xe0dcff,0x3a2f6a,.5));const dl=new THREE.DirectionalLight(0xffffff,1.3);dl.position.set(5,10,6);dl.castShadow=true;dl.shadow.mapSize.set(1024,1024);Object.assign(dl.shadow.camera,{left:-9,right:9,top:9,bottom:-9,near:1,far:30});S.add(dl);
+ const fl=new THREE.Mesh(new THREE.PlaneGeometry(40,40),new THREE.ShadowMaterial({opacity:.45}));fl.rotation.x=-Math.PI/2;fl.receiveShadow=true;S.add(fl);
+ const G=new THREE.Group();S.add(G);G.rotation.set(.1,-.45,0);let cur=null,dr=null,user=false,W0=0,H0=0;const cv=R.domElement;
+ cv.onpointerdown=e=>{dr={x:e.clientX,y:e.clientY};user=true;cv.setPointerCapture(e.pointerId)};
+ cv.onpointermove=e=>{if(!dr)return;G.rotation.y+=(e.clientX-dr.x)*.01;G.rotation.x=Math.max(-.2,Math.min(1.2,G.rotation.x+(e.clientY-dr.y)*.01));dr.x=e.clientX;dr.y=e.clientY};cv.onpointerup=()=>dr=null;cv.ondblclick=()=>user=false;
+ function set(o){if(cur)G.remove(cur);o.traverse(x=>{if(x.isMesh&&x.material.blending!==THREE.AdditiveBlending)x.castShadow=true});const b=new THREE.Box3().setFromObject(o),z=b.getSize(new THREE.Vector3()),c=b.getCenter(new THREE.Vector3());o.position.sub(c);const w=new THREE.Group();w.add(o);const k=4.8/Math.max(z.x,z.y,z.z*1.2);w.scale.setScalar(k);cur=w;G.add(w);fl.position.y=-z.y*k/2-.05}
+ (function loop(t){requestAnimationFrame(loop);if(!el.closest(".s").classList.contains("on"))return;const w=el.clientWidth,h=el.clientHeight;
+  if(w!==W0||h!==H0){W0=w;H0=h;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();cam.position.set(0,.9,w<h?Math.min(17,11/(w/h)*.85):11);cam.lookAt(0,0,0)}
+  if(!dr&&!user)G.rotation.y=-.45+Math.sin(t/2600)*.55;R.render(S,cam)})(0);
+ return{set}}
+/* ---------- parts ---------- */
+function mkScr(w,h,r,cw,ch,lit){const cv=document.createElement("canvas");cv.width=cw;cv.height=ch;const cx=cv.getContext("2d"),tx=new THREE.CanvasTexture(cv);tx.encoding=THREE.sRGBEncoding;tx.anisotropy=8;
+ const geo=new THREE.ShapeGeometry(SH(w,h,r)),p=geo.attributes.position,u=geo.attributes.uv;for(let i=0;i<p.count;i++)u.setXY(i,p.getX(i)/w+.5,p.getY(i)/h+.5);
+ const m=M(geo,lit?new THREE.MeshStandardMaterial({map:tx,roughness:.9,metalness:0}):new THREE.MeshBasicMaterial({map:tx,toneMapped:false}));
+ const gl=M(geo,new THREE.MeshStandardMaterial({color:0,roughness:.06,metalness:0,envMapIntensity:.9,transparent:true,blending:THREE.AdditiveBlending,depthWrite:false}));gl.position.z=.003;gl.visible=!lit;
+ const g=new THREE.Group();g.add(m,gl);return{g,cx,tx,cw,ch}}
+const paint=(sc,fn)=>{fn(sc.cx,sc.cw,sc.ch);sc.tx.needsUpdate=true};
+function tvM(o){const g=new THREE.Group(),sc=mkScr(o.w-2*o.bez,o.h-2*o.bez,o.sr||.04,o.cw||1024,o.ch||576,o.lit);g.add(M(RV(o.w,o.h,o.d,o.r||.06),o.body||plastic),at(sc.g,o.sx||0,0,o.d/2+.014));return{g,sc}}
+const foot=(g,h,d)=>g.add(at(M(new THREE.CylinderGeometry(.18,.22,.8,20),metal),0,-h/2-.35,-d/2-.05),at(M(new THREE.CylinderGeometry(.9,1,.07,40),metal),0,-h/2-.78,-d/2-.05));
+const legs=(g,w,h,d)=>[-1,1].forEach(s=>g.add(at(M(new THREE.BoxGeometry(.1,.5,.4),metal),s*w*.36,-h/2-.2,-d/2-.1),at(M(new THREE.BoxGeometry(.5,.05,1),metal),s*w*.36,-h/2-.45,-d/2+.1)));
+/* ---------- display types ---------- */
+const TY=[
+{n:"LCD",c:"#94a3b8",how:"Liquid crystals act as shutters in front of a white fluorescent (CCFL) backlight, with RGB colour filters.",pro:"Cheap, mature, long-lived.",con:"Thick; blacks look grey; the backlight is always on.",use:"Budget monitors, older TVs, signage.",
+ b:()=>{const o=tvM({w:5,h:3,d:.5,bez:.2});o.g.add(at(M(RV(2.6,1.6,.4,.1),dark),0,0,-.45));foot(o.g,3,.5);return{g:o.g,bl:1,paint:b=>paint(o.sc,b?BL.tube:(c,w,h)=>drawScene(c,w,h,SS.lcd))}}},
+{n:"LED-backlit LCD",c:"#60a5fa",how:"The same LCD, but lit by white LEDs placed at the edge (with a light guide) or directly behind the panel.",pro:"Slim, efficient, brighter than CCFL.",con:"Still no true black; edge-lit panels can look uneven.",use:"Most TVs, laptops and monitors.",
+ b:()=>{const o=tvM({w:5,h:3,d:.16,bez:.1});legs(o.g,5,3,.16);o.g.add(at(M(new THREE.BoxGeometry(4.6,.03,.1),new THREE.MeshBasicMaterial({color:0xfff2d0})),0,-1.505,0));return{g:o.g,bl:1,paint:b=>paint(o.sc,b?BL.edge:(c,w,h)=>drawScene(c,w,h,SS.led))}}},
+{n:"OLED",c:"#f472b6",how:"Every pixel is an organic emitter that makes its own light. There is no backlight at all.",pro:"Perfect blacks, huge contrast, ultra-thin, fast.",con:"Burn-in risk; lower peak brightness on big panels.",use:"Premium TVs, phones, wearables.",
+ b:()=>{const o=tvM({w:5.2,h:3,d:.06,bez:.07,body:metal});o.g.add(at(M(RV(5.1,.8,.17,.05),dark),0,-1.1,-.12));o.g.add(at(M(new THREE.BoxGeometry(1.6,.03,1),metal),0,-1.9,-.3),at(M(new THREE.BoxGeometry(.4,.45,.08),metal),0,-1.65,-.3));return{g:o.g,paint:()=>paint(o.sc,(c,w,h)=>drawScene(c,w,h,SS.oled))}}},
+{n:"AMOLED",c:"#c084fc",how:"OLED with an active matrix: a thin-film transistor at each pixel switches it, so the panel can be flexible and curved.",pro:"Vivid, thin, flexible, energy-efficient.",con:"PWM flicker at low brightness; burn-in over years.",use:"Smartphones, smartwatches, foldables.",
+ b:()=>{const g=new THREE.Group(),sc=mkScr(1.58,3.48,.25,576,1024);g.add(M(RV(1.7,3.6,.16,.3),metal),at(sc.g,0,0,.094),at(M(new THREE.CircleGeometry(.05,16),new THREE.MeshBasicMaterial({color:0})),0,1.55,.1));
+  [[-.42,1.3],[-.42,.8]].forEach(p=>{const c=at(M(new THREE.CylinderGeometry(.2,.2,.05,24),dark),p[0],p[1],-.1);c.rotation.x=Math.PI/2;g.add(c)});g.rotation.x=-.12;return{g,paint:()=>paint(sc,(c,w,h)=>drawScene(c,w,h,SS.oled))}}},
+{n:"QD-OLED",c:"#fb7185",how:"Blue OLED emitters light a layer of quantum dots that convert the light into pure red and green.",pro:"True blacks plus very wide colour and high brightness.",con:"Expensive; still has burn-in considerations.",use:"Premium gaming monitors and TVs.",
+ b:()=>{const o=tvM({w:4.8,h:2.7,d:.09,bez:.07,body:dark});o.g.add(at(M(new THREE.BoxGeometry(.3,.95,.1),metal),0,-1.7,-.12),at(M(new THREE.CylinderGeometry(.9,.9,.05,40),metal),0,-2.2,-.1));o.g.children[o.g.children.length-1].scale.z=.7;return{g:o.g,paint:()=>paint(o.sc,(c,w,h)=>drawScene(c,w,h,SS.qd))}}},
+{n:"QLED / Mini-LED",c:"#fbbf24",how:"An LCD with a quantum-dot film for colour. Mini-LED adds thousands of tiny backlight LEDs in dimming zones.",pro:"Very bright HDR, wide colour, no burn-in.",con:"Blooming around bright objects; blacks not perfect.",use:"Bright-room TVs, premium laptops.",
+ b:()=>{const o=tvM({w:5.2,h:3,d:.14,bez:.08,body:ST(0x15161b,.8,.3)});o.g.add(at(M(RV(4.6,2.4,.12,.1),dark),0,0,-.12));legs(o.g,5.2,3,.14);return{g:o.g,bl:1,paint:b=>paint(o.sc,b?BL.mini:(c,w,h)=>drawScene(c,w,h,SS.mini))}}},
+{n:"MicroLED",c:"#34d399",how:"Microscopic inorganic LEDs form each sub-pixel. Panels are built from seamless modular tiles.",pro:"Brightest, long life, no burn-in, perfect blacks.",con:"Extremely costly and hard to manufacture.",use:"Luxury walls, large venues, future TVs.",
+ b:()=>{const o=tvM({w:6.4,h:3.6,d:.12,bez:.05,body:dark});[-1,1].forEach(s=>o.g.add(at(M(new THREE.BoxGeometry(.12,.3,.6),metal),s*2.6,-1.95,-.15),at(M(new THREE.BoxGeometry(.5,.04,1.2),metal),s*2.6,-2.1,-.1)));return{g:o.g,paint:()=>paint(o.sc,(c,w,h)=>drawScene(c,w,h,SS.micro))}}},
+{n:"E-Ink (E-Paper)",c:"#d6d3d1",how:"Charged black and white pigment capsules move under an electric field. It reflects room light instead of emitting.",pro:"Ultra-low power, sunlight-readable, paper-like.",con:"Slow refresh; mostly greyscale.",use:"E-readers, price tags, notes tablets.",
+ b:()=>{const g=new THREE.Group(),sc=mkScr(2.1,3,.03,700,1000,1);g.add(M(RV(2.6,3.5,.14,.18),ST(0x2b2d33,.6,.4)),at(sc.g,.12,0,.084),at(M(new THREE.BoxGeometry(2,.08,.5),ST(0x2b2d33,.6,.4)),0,-1.8,-.3));g.rotation.x=-.22;return{g,paint:()=>paint(sc,drawPaper)}}}];
+const inf=a=>"<b>"+a.n+"</b><div><span>How it works</span>"+a.how+"</div><div><span>Strengths</span>"+a.pro+"</div><div><span>Weakness</span>"+a.con+"</div><div><span>Used in</span>"+a.use+"</div>";
+TY.forEach(a=>a.info=()=>inf(a));
+/* ---------- resolutions ---------- */
+let MC=null;const RS=[["HD (720p)",1280,720,8,"Basic TVs, small laptops, mobile streaming","#94a3b8"],["Full HD (1080p)",1920,1080,12,"Standard for monitors, laptops, Blu-ray and most TV","#60a5fa"],["QHD (1440p)",2560,1440,16,"Gaming and work monitors, flagship phones","#34d399"],["4K UHD",3840,2160,24,"Modern TVs, streaming, consoles, video editing","#fbbf24"],["8K UHD",7680,4320,48,"Very large premium TVs and cinema-grade content","#f472b6"]];
+const RES=RS.map(([n,w,h,N,use,c])=>({n,c,info:()=>"<b>"+n+"</b> · "+w+" × "+h+"<div><span>Pixels</span>"+(w*h/1e6).toFixed(2)+" megapixels ("+(w*h/(1280*720)).toFixed(w===1920?2:0).replace(/\.00$/,"")+"× HD)</div><div><span>Magnifier</span>the same tiny patch holds "+N+" × "+N+" pixels</div><div><span>Typical use</span>"+use+"</div>",
+ b:()=>{if(!MC){MC=document.createElement("canvas");MC.width=2048;MC.height=1152;drawScene(MC.getContext("2d"),2048,1152,SS.oled)}
+  const o=tvM({w:5.2,h:2.925,d:.07,bez:.07,body:metal});foot(o.g,2.925,.07);const sc=o.sc,cx=sc.cx,Wd=Math.round(w/7.5),sm=document.createElement("canvas");sm.width=Wd;sm.height=Math.round(Wd*9/16);const sx=sm.getContext("2d");sx.imageSmoothingQuality="high";sx.drawImage(MC,0,0,sm.width,sm.height);
+  cx.imageSmoothingEnabled=false;cx.drawImage(sm,0,0,sm.width,sm.height,0,0,sc.cw,sc.ch);
+  const rx=.66,ry=.616;cx.strokeStyle="#fff";cx.lineWidth=2;cx.strokeRect(rx*sc.cw-8,ry*sc.ch-8,16,16);cx.fillStyle="rgba(0,0,0,.65)";cx.fillRect(16,sc.ch-54,300,38);cx.fillStyle="#fff";cx.font="bold 22px Segoe UI,Arial";cx.fillText(n+" · "+w+"×"+h,26,sc.ch-28);sc.tx.needsUpdate=true;
+  const lc=document.createElement("canvas");lc.width=lc.height=256;const lx=lc.getContext("2d"),pc=document.createElement("canvas");pc.width=pc.height=N;const px=pc.getContext("2d");px.imageSmoothingQuality="high";px.drawImage(MC,rx*2048-6.4,ry*1152-6.4,12.8,12.8,0,0,N,N);
+  const d=px.getImageData(0,0,N,N).data,cs=256/N;lx.fillStyle="#050505";lx.fillRect(0,0,256,256);
+  for(let q=0;q<N;q++)for(let p=0;p<N;p++){const k=(q*N+p)*4,r=d[k],g=d[k+1],b=d[k+2];lx.fillStyle="rgba("+r+","+g+","+b+",.3)";lx.fillRect(p*cs,q*cs,cs,cs);const bw=cs*.26,gp=cs*.07;[[r,0,0],[0,g,0],[0,0,b]].forEach((cc,m)=>{lx.fillStyle="rgb("+cc+")";lx.fillRect(p*cs+gp+m*(bw+gp*.6),q*cs+gp,bw,cs-2*gp)})}
+  const lt=new THREE.CanvasTexture(lc);lt.encoding=THREE.sRGBEncoding;const L=new THREE.Group();L.add(M(new THREE.CircleGeometry(.62,48),new THREE.MeshBasicMaterial({map:lt,toneMapped:false})),M(new THREE.TorusGeometry(.64,.07,16,48),metal));
+  const hd=M(new THREE.CylinderGeometry(.06,.07,.95,12),rub);hd.rotation.z=Math.PI/4;hd.position.set(.79,-.79,0);L.add(hd);const gl=M(new THREE.CircleGeometry(.62,48),new THREE.MeshStandardMaterial({color:0,roughness:.05,transparent:true,blending:THREE.AdditiveBlending,depthWrite:false,envMapIntensity:1}));gl.position.z=.01;L.add(gl);
+  const spx=(rx-.5)*5.06,spy=(.5-ry)*2.785;L.position.set(spx-1.6,spy-.1,.8);o.g.add(L);o.g.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints([L.position.clone(),new THREE.Vector3(spx,spy,.05)]),new THREE.LineBasicMaterial({color:0xffffff,transparent:true,opacity:.55})));
+  return{g:o.g,paint:()=>{}}}}));
+/* ---------- pages ---------- */
+function Page(root,items){const el=root.querySelector(".cv"),ls=root.querySelector(".ls"),info=root.querySelector(".info"),tg=root.querySelector(".tg"),st=Stage(el);let cur,bl=false;
+ const bt=items.map((a,i)=>{const b=document.createElement("button");b.innerHTML='<i style="background:'+a.c+'"></i>'+a.n;b.onclick=()=>sw(i);ls.appendChild(b);return b});
+ function sw(i){bt.forEach((b,k)=>b.classList.toggle("on",k===i));const a=items[i];cur=a.b();bl=false;cur.paint(false);st.set(cur.g);info.innerHTML=a.info();if(tg){tg.style.display=cur.bl?"flex":"none";tg.textContent="Show backlight layer";tg.onclick=()=>{bl=!bl;cur.paint(bl);tg.textContent=bl?"Show normal picture":"Show backlight layer"}}}
+ sw(0)}
+document.querySelectorAll("[data-p]").forEach(r=>window.addEventListener("load",()=>Page(r,r.dataset.p==="types"?TY:RES)));
 const sl=[...document.querySelectorAll(".s")],pg=document.querySelector(".pg i"),ct=document.querySelector(".ct");let cur=-1;
 function show(n){n=Math.max(0,Math.min(sl.length-1,n));if(n===cur)return;cur=n;sl.forEach((s,i)=>{s.classList.toggle("on",i===n);s.classList.toggle("pa",i<n)});pg.style.width=(n+1)/sl.length*100+"%";ct.textContent=(n+1)+" / "+sl.length}
 const rd=()=>{const m=/^#s(\d+)$/.exec(location.hash);return m?+m[1]-1:0},go=n=>{location.hash="s"+(Math.max(0,Math.min(sl.length-1,n))+1)};
